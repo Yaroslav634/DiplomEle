@@ -1,0 +1,56 @@
+/* ============ ГЛАВНЫЙ ФАЙЛ СТИЛЕЙ ============ */
+@import '1-base.css';
+@import '2-components.css';
+@import '3-layout.css';
+@import '4-configurator.css';
+@import '5-catalog.css';
+@import '6-orders.css';
+@import '7-admin.css';
+@import '8-filters.css';
+@import '9-theme.css';
+@import '10-responsive.css';
+/* Уменьшение иконки списка в кнопке переключения вида */
+.view-btn i {
+  font-size: 12px;
+}
+
+/* Иконка сетки тоже уменьшится */
+.view-btn .fa-th-large {
+  font-size: 12px;
+}
+/* Кнопка "Показать еще" по центру */
+#showMoreContainer {
+  text-align: center !important;
+  width: 100%;
+  display: block;
+  clear: both;
+}
+
+.btn-show-more {
+  margin: 0 auto;
+  display: inline-flex !important;
+}
+
+/* Анимация для кнопки */
+.btn-show-more {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-show-more::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-show-more:active::after {
+  width: 300px;
+  height: 300px;
+}

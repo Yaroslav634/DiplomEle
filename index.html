@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Конфигуратор щитового оборудования - АО "Электрощит-Самара"</title>
+  
+  <!-- Подключение шрифта Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+</head>
+<body>
+  <div id="loading" class="loading" style="display:none"><div class="spinner"></div></div>
+
+  <header>
+  <div class="container">
+    <!-- Верхняя полоса с хлебными крошками -->
+    <div class="header-top">
+      <div class="breadcrumbs" id="breadcrumbsContainer">
+        <a href="/"><i class="fas fa-home"></i> Главная</a>
+        <span class="separator">/</span>
+        <span class="current">Конфигуратор</span>
+      </div>
+    </div>
+    
+    <!-- Основная шапка -->
+    <div class="header-main">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Электрощит-Самара</h1>
+          <p>Конфигуратор щитового оборудования</p>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <ul class="nav-menu">
+          <li><a href="/" class="nav-link">Главная</a></li>
+          <li><a href="#configurator" class="nav-link active">Конфигуратор</a></li>
+          <li><a href="#catalog" class="nav-link">Каталог</a></li>
+          <li><a href="/orders.html" class="nav-link">Мои заказы</a></li>
+        </ul>
+        
+        <div id="authSection">
+          <div class="auth-buttons">
+            <button class="btn-auth-login" onclick="showLoginModal()">
+              <i class="fas fa-sign-in-alt"></i>
+              <span>Войти</span>
+            </button>
+            <button class="btn-auth-register" onclick="showRegisterModal()">
+              <i class="fas fa-user-plus"></i>
+              <span>Регистрация</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+ 
+
+  <div class="container">
+    <section id="configurator" class="section">
+      <div class="section-header" style="margin-bottom:20px">
+        <h2><i class="fas fa-cogs" style="color:var(--primary-color)"></i> Конфигуратор оборудования</h2>
+        <p>Выберите компоненты и создайте свою конфигурацию щита</p>
+      </div>
+      <div class="configurator-grid">
+        <div class="configurator-panel">
+          <h3><i class="fas fa-folder"></i> Категории</h3>
+          <div class="categories-list" id="categoriesList"><div class="empty-message">Загрузка категорий...</div></div>
+        </div>
+        <div class="configurator-panel">
+          <h3><i class="fas fa-microchip"></i> Компоненты</h3>
+          <div class="search-box"><input type="text" id="searchComponents" class="search-input" placeholder="Поиск компонентов..."><i class="fas fa-search search-icon"></i></div>
+          <div class="components-list" id="componentsList"><div class="empty-message">Выберите категорию</div></div>
+        </div>
+        <div class="configurator-panel">
+          <h3><i class="fas fa-shopping-cart"></i> Ваша конфигурация</h3>
+          <div class="selected-list" id="selectedComponents"><div class="empty-message">Нет выбранных компонентов</div></div>
+          <div class="services-section"><h4><i class="fas fa-tools"></i> Дополнительные услуги</h4><div class="services-list" id="servicesList"><div class="empty-message">Загрузка услуг...</div></div></div>
+          <div class="total-section"><h4>ИТОГОВАЯ СТОИМОСТЬ:</h4><div class="total-price" id="totalPrice">0 ₽</div>
+            <button class="btn-order-cta btn-block" id="saveConfigBtn" onclick="showOrderModal()" disabled>
+              <i class="fas fa-shopping-cart"></i>
+              <span>Оформить заказ</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section" style="margin-top:40px">
+      <div class="section-header" style="margin-bottom:20px">
+        <h2><i class="fas fa-list" style="color:var(--primary-color)"></i> Каталог оборудования</h2>
+        <p>Полный перечень доступного оборудования. Используйте кнопку <strong>«ФИЛЬТРЫ»</strong> слева для точного подбора.</p>
+      </div>
+
+      <!-- Статистика каталога -->
+      <div class="catalog-stats" style="display: flex; gap: 20px; margin-bottom: 25px; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--bg-panel); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <div class="stats-item" style="display: flex; align-items: center; gap: 12px;">
+          <i class="fas fa-microchip" style="font-size: 24px; color: var(--primary-color);"></i>
+          <div>
+            <div class="stats-label" style="font-size: 12px; color: var(--text-muted);">Всего товаров</div>
+            <div class="stats-value" id="totalProductsCount" style="font-size: 20px; font-weight: 700; color: var(--text-primary);">0</div>
+          </div>
+        </div>
+        <div class="stats-item" style="display: flex; align-items: center; gap: 12px;">
+          <i class="fas fa-check-circle" style="font-size: 24px; color: var(--success-color);"></i>
+          <div>
+            <div class="stats-label" style="font-size: 12px; color: var(--text-muted);">В наличии</div>
+            <div class="stats-value" id="inStockCount" style="font-size: 20px; font-weight: 700; color: var(--text-primary);">0</div>
+          </div>
+        </div>
+        <div class="stats-item" style="display: flex; align-items: center; gap: 12px;">
+          <i class="fas fa-tag" style="font-size: 24px; color: var(--warning-color);"></i>
+          <div>
+            <div class="stats-label" style="font-size: 12px; color: var(--text-muted);">Диапазон цен</div>
+            <div class="stats-value" id="priceRange" style="font-size: 14px; font-weight: 600; color: var(--text-primary);">от 0 до 0 ₽</div>
+          </div>
+        </div>
+        <div class="stats-item" style="display: flex; align-items: center; gap: 12px;">
+          <i class="fas fa-industry" style="font-size: 24px; color: var(--info-color);"></i>
+          <div>
+            <div class="stats-label" style="font-size: 12px; color: var(--text-muted);">Производителей</div>
+            <div class="stats-value" id="manufacturersCount" style="font-size: 20px; font-weight: 700; color: var(--text-primary);">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Кнопки сортировки -->
+      <div class="catalog-sort-buttons" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span style="color: var(--text-muted); font-size: 14px; align-self: center;">Сортировать:</span>
+          <button class="sort-chip active" data-sort="default" style="padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all 0.2s; font-size: 14px;">По умолчанию</button>
+          <button class="sort-chip" data-sort="price-asc" style="padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all 0.2s; font-size: 14px;">💰 Цена ↑</button>
+          <button class="sort-chip" data-sort="price-desc" style="padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all 0.2s; font-size: 14px;">💰 Цена ↓</button>
+          <button class="sort-chip" data-sort="name-asc" style="padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all 0.2s; font-size: 14px;">📝 Название А-Я</button>
+          <button class="sort-chip" data-sort="name-desc" style="padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border-color); background: var(--bg-card); cursor: pointer; transition: all 0.2s; font-size: 14px;">📝 Название Я-А</button>
+        </div>
+      </div>
+
+      <!-- Быстрые фильтры по брендам -->
+      <div class="brand-filters" style="margin-bottom: 20px; padding: 15px; background: var(--bg-panel); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+          <span style="font-weight: 600; color: var(--text-primary);"><i class="fas fa-tags"></i> Популярные бренды:</span>
+          <div id="brandChips" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"><div class="empty-message">Загрузка каталога...</div></div>
+      <div id="showMoreContainer"></div>
+    </section>
+  </div>
+
+  
+
+  <!-- Затемнение -->
+
+
+  
+
+  <!-- Модальное окно входа/регистрации -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <div class="modal-header"><h2><i class="fas fa-user-lock"></i> <span id="modalTitle">Вход</span></h2><span class="close" onclick="closeModal()">&times;</span></div>
+      <div id="loginForm">
+        <div class="form-group"><label>Имя пользователя</label><input type="text" id="loginUsername" placeholder="Логин"></div>
+        <div class="form-group"><label>Пароль</label><input type="password" id="loginPassword" placeholder="Пароль"></div>
+        <button onclick="login()" class="btn-login-submit"><span>Войти</span><i class="fas fa-arrow-right"></i></button>
+        <button onclick="showRegisterForm()" class="btn-form-switch"><i class="fas fa-user-plus"></i><span>Зарегистрироваться</span></button>
+        <div id="loginError" class="error-message"></div>
+      </div>
+      <div id="registerForm" style="display:none">
+        <div class="form-group"><label>Имя пользователя *</label><input type="text" id="regUsername" placeholder="Введите логин"></div>
+        <div class="form-group"><label>Пароль *</label><input type="password" id="regPassword" placeholder="Минимум 6 символов"></div>
+        <div class="form-group"><label>Подтверждение пароля *</label><input type="password" id="regPassword2" placeholder="Повторите пароль"></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+        <div class="form-group"><label>ФИО *</label><input type="text" id="regFullName" placeholder="Иванов Иван Иванович"></div>
+        <div class="form-group"><label>Телефон</label><input type="tel" id="regPhone" placeholder="+7 (999) 123-45-67"></div>
+        <button onclick="register()" class="btn-register-submit"><span>Зарегистрироваться</span><i class="fas fa-check"></i></button>
+        <button onclick="showLoginForm()" class="btn-back-to-login"><i class="fas fa-arrow-left"></i><span>Назад ко входу</span></button>
+        <div id="registerError" class="error-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно оформления заказа -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content order-modal-content">
+      <div class="modal-header"><h2><i class="fas fa-file-alt"></i> Оформление заказа</h2><span class="close" id="orderModalClose">&times;</span></div>
+      <div class="order-form-grid">
+        <div class="form-group"><label><i class="fas fa-user"></i> Ваше имя *</label><input type="text" id="orderModalCustomerName" required></div>
+        <div class="form-group"><label><i class="fas fa-phone"></i> Телефон</label><input type="tel" id="orderModalCustomerPhone" placeholder="+7 (999) 123-45-67"></div>
+        <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="orderModalCustomerEmail"></div>
+        <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> Адрес</label><input type="text" id="orderModalCustomerAddress" placeholder="г. Самара, ул. Ленина, д. 1"></div>
+        <div class="form-group"><label><i class="fas fa-truck"></i> Доставка</label><select id="orderModalDeliveryMethod" onchange="toggleDeliveryAddress()"><option value="pickup">Самовывоз</option><option value="delivery">Доставка курьером</option></select></div>
+        <div class="form-group" id="deliveryAddressGroup" style="display:none"><label><i class="fas fa-map-pin"></i> Адрес доставки</label><input type="text" id="orderModalDeliveryAddress" placeholder="Укажите адрес"></div>
+        <div class="form-group"><label><i class="fas fa-credit-card"></i> Оплата</label><select id="orderModalPaymentMethod"><option value="cash">Наличными</option><option value="card">Картой</option><option value="invoice">По счету</option></select></div>
+        <div class="form-group"><label><i class="fas fa-tag"></i> Название</label><input type="text" id="orderModalConfigName" value="Моя конфигурация"></div>
+      </div>
+      <div class="form-group full-width"><label><i class="fas fa-comment"></i> Комментарий</label><textarea id="orderModalComments" rows="3" placeholder="Дополнительные пожелания..."></textarea></div>
+      <div class="order-summary-mini">
+        <h4><i class="fas fa-calculator"></i> Сводка</h4>
+        <div class="summary-row"><span>Компоненты:</span><span id="orderSummaryComponents">0 ₽</span></div>
+        <div class="summary-row"><span>Услуги:</span><span id="orderSummaryServices">0 ₽</span></div>
+        <div class="summary-row total"><span>Итого:</span><span id="orderSummaryTotal">0 ₽</span></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelOrderBtn"><i class="fas fa-times"></i> Отмена</button>
+        <button class="btn btn-success" id="confirmOrderBtn"><i class="fas fa-check-circle"></i> Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+  <div class="container">
+    <!-- Основной контент подвала -->
+    <div class="footer-grid">
+      
+      <!-- Колонка 1: О компании -->
+      <div class="footer-col">
+        <div class="footer-logo">
+          <i class="fas fa-bolt"></i>
+          <span>Электрощит-Самара</span>
+        </div>
+        <p class="footer-description">
+          Профессиональный конфигуратор щитового оборудования. 
+          Создайте свою идеальную конфигурацию вместе с нами.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <!-- Колонка 2: Быстрые ссылки -->
+      <div class="footer-col">
+        <h3 class="footer-title">Навигация</h3>
+        <ul class="footer-links">
+          <li><a href="/"><i class="fas fa-home"></i> Главная</a></li>
+          <li><a href="#configurator"><i class="fas fa-cogs"></i> Конфигуратор</a></li>
+          <li><a href="#catalog"><i class="fas fa-list"></i> Каталог</a></li>
+          <li><a href="/orders.html"><i class="fas fa-box"></i> Мои заказы</a></li>
+        </ul>
+      </div>
+      
+      <!-- Колонка 3: Категории -->
+      <div class="footer-col">
+        <h3 class="footer-title">Категории</h3>
+        <ul class="footer-links" id="footerCategories">
+          <li><a href="#catalog">Автоматические выключатели</a></li>
+          <li><a href="#catalog">Устройства защиты</a></li>
+          <li><a href="#catalog">Шкафы и корпуса</a></li>
+          <li><a href="#catalog">Силовые щиты</a></li>
+        </ul>
+      </div>
+      
+      <!-- Колонка 4: Контакты -->
+      <div class="footer-col">
+        <h3 class="footer-title">Контакты</h3>
+        <ul class="footer-contacts">
+          <li><i class="fas fa-phone"></i> <a href="tel:+78461234567">+7 (846) 123-45-67</a></li>
+          <li><i class="fas fa-envelope"></i> <a href="mailto:info@electroshield.ru">info@electroshield.ru</a></li>
+          <li><i class="fas fa-map-marker-alt"></i> г. Самара, ул. Ленина, 1</li>
+          <li><i class="fas fa-clock"></i> Пн-Пт: 9:00 - 18:00</li>
+        </ul>
+      </div>
+      
+    </div>
+    
+    <!-- Нижняя полоса -->
+    <div class="footer-bottom">
+      <div class="footer-copyright">
+        <p>© 2026 АО "Электрощит-Самара". Все права защищены.</p>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+
+  <script src="js/index.js"></script>
+  <script src="js/cart-animation.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/component-detail.js"></script>
+  <script src="js/compatibility.js"></script>
+  <script src="js/phone-mask.js"></script>
+  <script src="js/form-protection.js"></script>
+  <script src="js/error-handler.js"></script>
+  <script src="js/performance.js"></script>
+  <script src="js/virtual-scroll.js"></script>
+  <script src="js/mobile-nav.js"></script>
+  <script src="js/mobile-forms.js"></script>
+  <script src="js/scroll-top.js"></script>
+  <script src="js/breadcrumbs.js"></script>
+  <script src="js/filters-enhanced.js"></script>
+</body>
+</html>
